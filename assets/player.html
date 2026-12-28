@@ -1,0 +1,46 @@
+<!doctype html>
+<html dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>مشغّل الأنمي</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #000; color: #cfd6e4; font-family: sans-serif; }
+  #v { width: 100vw; height: 100vh; background: #000; outline: none; }
+  #msg { position: fixed; top: 0; left: 0; right: 0; bottom: 0; display: none;
+         flex-direction: column; align-items: center; justify-content: center;
+         text-align: center; padding: 24px; font-size: 15px; line-height: 1.7; gap: 14px; }
+  button { background: #7C5CFF; color: #fff; border: 0; border-radius: 10px;
+           padding: 12px 26px; font-size: 15px; }
+</style>
+</head>
+<body>
+<video id="v" controls autoplay playsinline></video>
+<div id="msg"></div>
+<script src="hls.min.js"></script>
+<script>
+  var u = null;
+  try { u = new URLSearchParams(location.search).get('u'); } catch (e) {}
+  var v = document.getElementById('v'), msg = document.getElementById('msg');
+  function fail(t) {
+    msg.style.display = 'flex';
+    msg.innerHTML = t + '<button onclick="location.reload()">إعادة المحاولة</button>';
+  }
+  if (!u) { fail('رابط غير صالح'); }
+  else if (u.indexOf('.m3u8') > -1 && window.Hls && Hls.isSupported()) {
+    var h = new Hls({ maxBufferLength: 30, manifestLoadingTimeOut: 20000 });
+    h.loadSource(u);
+    h.attachMedia(v);
+    h.on(Hls.Events.ERROR, function (e, d) {
+      if (d && d.fatal) { fail('تعذّر تشغيل البث. تحقق من الرابط أو الشبكة.'); }
+    });
+    v.addEventListener('error', function () { fail('خطأ أثناء التشغيل'); });
+  } else if (u.indexOf('.m3u8') === -1 || v.canPlayType('application/vnd.apple.mpegurl')) {
+    v.src = u;
+    v.addEventListener('error', function () { fail('خطأ أثناء التشغيل'); });
+  } else {
+    fail('متصفح الجهاز لا يدعم تشغيل HLS.');
+  }
+</script>
+</body>
+</html>

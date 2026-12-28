@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">سينما أنمي</string>
+    <string name="settings">⚙ الإعدادات</string>
+    <string name="search_hint">ابحث عن أنمي…</string>
+    <string name="btn_search">بحث</string>
+    <string name="btn_site">فتح في موقع البث</string>
+    <string name="btn_stream">الحلقات المتاحة</string>
+    <string name="btn_open_external">فتح خارجي</string>
+    <string name="btn_copy">نسخ الرابط</string>
+    <string name="btn_retry">إعادة المحاولة</string>
+    <string name="loading">جارٍ التحميل…</string>
+    <string name="err_network">تعذّر الاتصال. تحقق من الإنترنت وأعد المحاولة.</string>
+    <string name="err_generic">حدث خطأ غير متوقع</string>
+    <string name="no_results">لا توجد نتائج مطابقة</string>
+    <string name="no_streams">لا توجد روابط بث رسمية متاحة لهذا الأنمي</string>
+    <string name="label_episodes">حلقات متاحة للبث</string>
+    <string name="site_url_hint">https://gogoanime3.co</string>
+    <string name="settings_site">رابط موقع البث الاحتياطي</string>
+    <string name="about_text">تطبيق تصفّح وتشغيل أنمي مبني على واجهة AniList العامة. المحتوى والروابط تظهر من مواقع خارجية، والتطبيق لا يستضيف أي ملفات.</string>
+    <string name="score_none">—</string>
+</resources>

@@ -1,0 +1,14 @@
+# APK نواتج البناء
+build/
+*.apk
+
+# ملفات محلية خاصة بالجهاز
+local.properties
+.gradle/
+
+# أدوات Aether
+.aether/
+
+# مفاتيح التوقيع — ممنوع رفعها نهائيًا
+*.jks
+*.keystore
