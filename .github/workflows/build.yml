@@ -31,11 +31,10 @@ jobs:
           export ANDROID_JAR="$ANDROID_HOME/platforms/android-35/android.jar"
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
           export PATH="$BT:$PATH"
-          cd anime-app
           sh build-apk.sh
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: anicinema-apk
-          path: anime-app/build/com.anicinema.app.apk
+          path: build/com.anicinema.app.apk
